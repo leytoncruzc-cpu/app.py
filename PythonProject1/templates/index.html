@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página Principal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Gestión de Registros</h1>
+        <p>Bienvenido al sistema de administración</p>
+
+        <div class="menu">
+            <a href="{{ url_for('lista') }}" class="boton">Ver Lista de Registros</a>
+            <a href="{{ url_for('agregar') }}" class="boton">Agregar Nuevo Registro</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Registros</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de Registros</h1>
+
+        {% if registros %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Edad</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registro in registros %}
+                    <tr>
+                        <td>{{ registro.nombre }}</td>
+                        <td>{{ registro.email }}</td>
+                        <td>{{ registro.edad }}</td>
+                        <td>
+                            <a href="{{ url_for('eliminar', indice=loop.index0) }}" class="boton-eliminar">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay registros almacenados.</p>
+        {% endif %}
+
+        <div class="menu">
+            <a href="{{ url_for('agregar') }}" class="boton">Agregar Nuevo</a>
+            <a href="{{ url_for('index') }}" class="boton boton-secundario">Volver al Inicio</a>
+        </div>
+    </div>
+</body>
+</html>
